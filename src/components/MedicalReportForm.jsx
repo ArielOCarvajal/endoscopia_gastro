@@ -1,100 +1,7 @@
 import React, { useState, useEffect } from "react";
 import html2pdf from "html2pdf.js";
-
-// Agregar esta constante al inicio del archivo, después de las importaciones
-const MEDICOS = [
-  {
-    nombre: "Campoy, Daniel",
-    matricula: "5249",
-    rubrica: `${import.meta.env.BASE_URL}images/rubricas/Campoy.png`,
-    servicio: "Gastroenterología",
-  },
-  {
-    nombre: "Richardi, Ana",
-    matricula: "11110",
-    rubrica: `${import.meta.env.BASE_URL}images/rubricas/Richardi.png`,
-    servicio: "Gastroenterología",
-  },
-  {
-    nombre: "Suárez Pellegrino, Andrea",
-    matricula: "8588",
-    rubrica: `${import.meta.env.BASE_URL}images/rubricas/Suarez.png`,
-    servicio: "Gastroenterología",
-  },
-  {
-    nombre: "La Salvia, Daniela",
-    matricula: "10439",
-    rubrica: `${import.meta.env.BASE_URL}images/rubricas/Lasalvia.png`,
-    servicio: "Gastroenterología",
-  },
-  {
-    nombre: "Martínez, Francisco",
-    matricula: "12214",
-    rubrica: `${import.meta.env.BASE_URL}images/rubricas/Martinez.png`,
-    servicio: "Gastroenterología",
-  },
-  {
-    nombre: "Cabrera, Marisol",
-    matricula: "10778",
-    rubrica: `${import.meta.env.BASE_URL}images/rubricas/Cabrera.png`,
-    servicio: "Gastroenterología",
-  },
-  {
-    nombre: "Casbarien, Octavio",
-    matricula: "13496",
-    rubrica: `${import.meta.env.BASE_URL}images/rubricas/Casbarien.png`,
-    servicio: "Gastroenterología",
-  },
-  {
-    nombre: "Daffra, Pamela",
-    matricula: "9834",
-    rubrica: `${import.meta.env.BASE_URL}images/rubricas/Daffra.png`,
-    servicio: "Gastroenterología",
-  },
-  {
-    nombre: "Alcaraz, Patricia",
-    matricula: "10097",
-    rubrica: `${import.meta.env.BASE_URL}images/rubricas/Alcaraz.png`,
-    servicio: "Gastroenterología",
-  },
-  {
-    nombre: "Velazco, Gonzalo",
-    matricula: "13524",
-    rubrica: `${import.meta.env.BASE_URL}images/rubricas/Velazco.png`,
-    servicio: "Gastroenterología",
-  },
-  {
-    nombre: "Riveros, Damian",
-    matricula: "13827",
-    rubrica: `${import.meta.env.BASE_URL}images/rubricas/Riveros.png`,
-    servicio: "Gastroenterología",
-  },
-  {
-    nombre: "Carvajal, Ariel O.",
-    matricula: "10934",
-    rubrica: `${import.meta.env.BASE_URL}images/rubricas/carvajal.png`,
-    servicio: "Cirugia",
-  },
-  {
-    nombre: "Soler, Anibal",
-    matricula: "5185",
-    rubrica: `${import.meta.env.BASE_URL}images/rubricas/soler.png`,
-    servicio: "Cirugia",
-  },
-  {
-    nombre: "Palmili, Gonzalo",
-    matricula: "9808",
-    rubrica: `${import.meta.env.BASE_URL}images/rubricas/palmili.png`,
-    servicio: "Cirugia",
-  },
-  {
-    nombre: "Paz, Tarek",
-    matricula: "14218",
-    rubrica: `${import.meta.env.BASE_URL}images/rubricas/paz.png`,
-    servicio: "Cirugia",
-  },
-  // Puedes agregar más médicos aquí
-];
+import { MEDICOS } from "../data/medicos";
+import { formatearFecha, fetchAsBase64 } from "../utils/reportUtils";
 
 // Opciones de estudios endoscópicos para autocompletar
 const OPCIONES_ESTUDIOS = [
@@ -200,19 +107,9 @@ const MedicalReportForm = () => {
   useEffect(() => {
     // Cargar y convertir el logo a base64 cuando el componente se monta
     const loadLogo = async () => {
-      try {
-        const response = await fetch(
-          `${import.meta.env.BASE_URL}images/Logo_HC.png`
-        );
-        const blob = await response.blob();
-        const reader = new FileReader();
-        reader.onloadend = () => {
-          setLogoBase64(reader.result);
-        };
-        reader.readAsDataURL(blob);
-      } catch (error) {
-        console.error("Error loading logo:", error);
-      }
+      setLogoBase64(
+        await fetchAsBase64(`${import.meta.env.BASE_URL}images/Logo_HC.png`)
+      );
     };
 
     loadLogo();
@@ -250,26 +147,9 @@ const MedicalReportForm = () => {
     });
   };
 
-  // Función para formatear fecha de YYYY-MM-DD a DD/MM/YYYY
-  const formatearFecha = (fechaISO) => {
-    if (!fechaISO) return "";
-    const [año, mes, dia] = fechaISO.split("-");
-    return `${dia}/${mes}/${año}`;
-  };
-
   // Agregar esta función de utilidad
   const cargarRubrica = async (rubricaPath) => {
-    try {
-      const response = await fetch(rubricaPath);
-      const blob = await response.blob();
-      const reader = new FileReader();
-      reader.onloadend = () => {
-        setRubricaBase64(reader.result);
-      };
-      reader.readAsDataURL(blob);
-    } catch (error) {
-      console.error("Error cargando la rúbrica:", error);
-    }
+    setRubricaBase64(await fetchAsBase64(rubricaPath));
   };
   // Para la selección del médico
   // Agregar este estado junto a los otros estados del componente

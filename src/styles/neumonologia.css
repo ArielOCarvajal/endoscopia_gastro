@@ -1,0 +1,201 @@
+/* ===== Formulario web: Evaluación neumológica ===== */
+.neumo-card {
+  border-color: #dbe4ee;
+}
+
+.neumo-card > .card-header {
+  background-color: #eef4fa;
+  border-bottom-color: #dbe4ee;
+}
+
+.neumo-card > .card-header h5 {
+  font-size: 1.05rem;
+  font-weight: 600;
+  color: #1d4f7a;
+}
+
+.neumo-card-hepatico {
+  border-left: 4px solid #b5651d;
+}
+
+.neumo-card-hepatico > .card-header {
+  background-color: #fbf3ea;
+}
+
+.neumo-card-hepatico > .card-header h5 {
+  color: #8a4a12;
+}
+
+/* Campos que dependen de una casilla marcada */
+.neumo-detalle {
+  margin: 0.25rem 0 0.6rem 1.5rem;
+  padding-left: 0.75rem;
+  border-left: 2px solid #cfe0f0;
+}
+
+.neumo-switch .form-check-input {
+  cursor: pointer;
+}
+
+.neumo-score {
+  text-align: center;
+  padding: 0.75rem;
+  border: 1px solid #dee2e6;
+  border-radius: 6px;
+  background: #f8f9fa;
+}
+
+.neumo-score-valor {
+  font-size: 2rem;
+  font-weight: 700;
+  line-height: 1.1;
+  margin-bottom: 0.35rem;
+}
+
+.neumo-ariscat-tabla td {
+  font-size: 0.85rem;
+  padding: 0.25rem 0.4rem !important;
+}
+
+/* ===== Plantilla PDF ===== */
+#neumo-report-template.d-none {
+  display: block !important;
+  position: fixed;
+  top: -9999px;
+  left: -9999px;
+  z-index: -1;
+}
+
+.neumo-pdf {
+  width: 194mm;
+  padding: 4mm 2mm;
+  background: #fff;
+  color: #000;
+  font-family: Arial, sans-serif;
+  font-size: 10.5px;
+  line-height: 1.35;
+}
+
+.neumo-pdf .header-grid {
+  margin-bottom: 8px;
+}
+
+.header-info h3.servicio-neumo {
+  background-color: #e3eef8;
+  color: #1d4f7a;
+}
+
+.neumo-pdf-titulo {
+  font-size: 15px;
+  font-weight: 700;
+  text-align: center;
+  letter-spacing: 0.5px;
+  margin: 4px 0 8px;
+}
+
+.neumo-pdf-datos {
+  width: 100%;
+  margin-bottom: 8px;
+  border-collapse: collapse;
+}
+
+.neumo-pdf-datos th,
+.neumo-pdf-datos td {
+  padding: 3px 6px;
+  border-bottom: 1px solid #e3e3e3;
+  vertical-align: top;
+  text-align: left;
+}
+
+.neumo-pdf-datos th {
+  width: 120px;
+  white-space: nowrap;
+}
+
+.neumo-pdf-tabla {
+  width: 100%;
+  border-collapse: collapse;
+  table-layout: fixed;
+}
+
+.neumo-pdf-tabla th,
+.neumo-pdf-tabla td {
+  border: 1px solid #b9b9b9;
+  padding: 4px 6px;
+  vertical-align: top;
+  text-align: left;
+}
+
+.neumo-pdf-tabla thead th {
+  background: #e9eef3;
+  text-align: center;
+}
+
+.neumo-pdf-tabla tbody th {
+  background: #f6f8fa;
+}
+
+.neumo-pdf-tabla tr {
+  break-inside: avoid;
+  page-break-inside: avoid;
+}
+
+.neumo-pdf-item {
+  display: inline-block;
+  margin: 0 10px 2px 0;
+  white-space: nowrap;
+}
+
+.neumo-pdf-box {
+  display: inline-block;
+  width: 10px;
+  height: 10px;
+  margin-right: 4px;
+  border: 1px solid #333;
+  font-size: 8px;
+  font-weight: 700;
+  line-height: 9px;
+  text-align: center;
+  vertical-align: -1px;
+}
+
+.neumo-pdf-box.checked {
+  background: #1d4f7a;
+  border-color: #1d4f7a;
+  color: #fff;
+}
+
+.neumo-pdf-texto {
+  white-space: pre-line;
+}
+
+.neumo-pdf-ariscat {
+  font-size: 9.5px;
+}
+
+.neumo-pdf-bloque {
+  margin-top: 10px;
+  padding: 6px 8px;
+  border: 1px solid #b9b9b9;
+  break-inside: avoid;
+  page-break-inside: avoid;
+}
+
+.neumo-pdf-bloque h4 {
+  font-size: 11px;
+  font-weight: 700;
+  margin: 0 0 4px;
+}
+
+.neumo-pdf-firma {
+  width: 260px;
+  margin: 18px 0 0 auto;
+  text-align: center;
+  break-inside: avoid;
+  page-break-inside: avoid;
+}
+
+.neumo-pdf-firma .signature-image {
+  max-width: 180px;
+  max-height: 80px;
+}

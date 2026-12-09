@@ -1,9 +1,26 @@
 // src/App.jsx
-import React from "react";
+import React, { useEffect, useState } from "react";
 import MedicalReportForm from "./components/MedicalReportForm";
+import EvaluacionNeumologicaForm from "./components/neumonologia/EvaluacionNeumologicaForm";
 import "./styles/report.css";
 
+const FORMULARIOS = [
+  { id: "endoscopia", label: "Informe endoscópico" },
+  { id: "neumonologia", label: "Evaluación neumológica prequirúrgica" },
+];
+
+const vistaDesdeHash = () =>
+  window.location.hash === "#neumonologia" ? "neumonologia" : "endoscopia";
+
 function App() {
+  const [vista, setVista] = useState(vistaDesdeHash);
+
+  useEffect(() => {
+    const onHashChange = () => setVista(vistaDesdeHash());
+    window.addEventListener("hashchange", onHashChange);
+    return () => window.removeEventListener("hashchange", onHashChange);
+  }, []);
+
   return (
     <div className="container-fluid py-4">
       <header className="text-center mb-4">
@@ -16,7 +33,27 @@ function App() {
         <h1 className="h3 mt-3">Sistema de Informes Médicos</h1>
       </header>
 
-      <MedicalReportForm />
+      <nav className="d-flex justify-content-center mb-4 d-print-none">
+        <ul className="nav nav-pills">
+          {FORMULARIOS.map((f) => (
+            <li className="nav-item" key={f.id}>
+              <a
+                href={`#${f.id}`}
+                className={`nav-link ${vista === f.id ? "active" : ""}`}
+                aria-current={vista === f.id ? "page" : undefined}
+              >
+                {f.label}
+              </a>
+            </li>
+          ))}
+        </ul>
+      </nav>
+
+      {vista === "neumonologia" ? (
+        <EvaluacionNeumologicaForm />
+      ) : (
+        <MedicalReportForm />
+      )}
 
       <footer className="text-center mt-4 py-3 d-print-none">
         <p className="text-muted">
