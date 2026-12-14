@@ -553,8 +553,9 @@ const EvaluacionNeumologicaForm = () => {
                   <label className="form-label">SpO₂ (%)</label>
                   <input
                     type="number"
-                    min="50"
+                    min="1"
                     max="100"
+                    step="1"
                     className="form-control"
                     {...input("clinica", "spo2")}
                   />

@@ -314,7 +314,9 @@ const NeumoReportTemplate = ({
                   {fp.volumenes && <Dato label="Volúmenes" value={fp.volumenesResultado} />}
                   {fp.tm6m && <Dato label="TM6M" value={fp.tm6mResultado} />}
                   {fp.observaciones && (
-                    <div className="neumo-pdf-texto">{fp.observaciones}</div>
+                    <div className="neumo-pdf-texto">
+                      <strong>Observaciones:</strong> {fp.observaciones}
+                    </div>
                   )}
                 </>
               </td>
@@ -349,7 +351,9 @@ const NeumoReportTemplate = ({
             ]}
           />
           {conducta.observaciones && (
-            <div className="neumo-pdf-texto mt-2">{conducta.observaciones}</div>
+            <div className="neumo-pdf-texto mt-2">
+              <strong>Indicaciones / observaciones:</strong> {conducta.observaciones}
+            </div>
           )}
         </div>
 
